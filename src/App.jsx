@@ -2,10 +2,12 @@ import { Component, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { Scene } from './scene/Scene.jsx';
 import { Sections } from './ui/Sections.jsx';
-import { Chrome, Fallback } from './ui/Chrome.jsx';
+import { Chrome } from './ui/Chrome.jsx';
+import CalmToggle from './components/CalmToggle.jsx';
+import WebGLFallback, { useWebGLSupport } from './components/WebGLFallback.jsx';
+import { useSmoothScroll } from './hooks/useSmoothScroll.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,37 +22,20 @@ class CanvasBoundary extends Component {
   }
 
   render() {
-    if (this.state.failed) return <Fallback />;
+    if (this.state.failed) return <WebGLFallback />;
     return this.props.children;
-  }
-}
-
-function webglAvailable() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')));
-  } catch {
-    return false;
   }
 }
 
 export default function App() {
   const progressRef = useRef(0);
-  const [canRender3d] = useState(webglAvailable);
+  const { supported, lost } = useWebGLSupport();
+  const canRender3d = supported && !lost;
+  const [calm, setCalm] = useState(false);
+  useSmoothScroll(progressRef, calm);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lenis = null;
-    let ticker = null;
-
-    if (!reduced) {
-      lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
-      lenis.on('scroll', ScrollTrigger.update);
-      ticker = (time) => lenis.raf(time * 1000);
-      gsap.ticker.add(ticker);
-      gsap.ticker.lagSmoothing(0);
-    }
-
+    const reduced = calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: '.scroll-root',
@@ -85,10 +70,8 @@ export default function App() {
 
     return () => {
       ctx.revert();
-      if (ticker) gsap.ticker.remove(ticker);
-      if (lenis) lenis.destroy();
     };
-  }, []);
+  }, [calm]);
 
   return (
     <div className="app">
@@ -105,11 +88,12 @@ export default function App() {
             </Canvas>
           </CanvasBoundary>
         ) : (
-          <Fallback />
+          <WebGLFallback />
         )}
       </div>
       <div className="vignette" aria-hidden="true" />
       <Chrome />
+      <CalmToggle calm={calm} onToggle={() => setCalm((v) => !v)} />
       <main className="scroll-root">
         <Sections />
       </main>

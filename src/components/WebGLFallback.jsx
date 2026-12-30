@@ -28,7 +28,7 @@ export function useWebGLSupport() {
 export default function WebGLFallback() {
   return (
     <div className="fallback" role="status">
-      <svg viewBox="0 0 240 140" role="img" aria-label="Ilustrasi pulau Lord Shen dan merak putih">
+      <svg viewBox="0 0 240 140" role="img" aria-label="Siluet merak putih Lord Shen">
         <circle cx="188" cy="34" r="18" fill="#f2c879" />
         <path d="M20 112 L92 42 L132 82 L160 58 L224 112 Z" fill="#2f6f5e" />
         <path d="M0 118 Q40 104 80 118 T160 118 T240 118 V140 H0 Z" fill="#1d4e6b" />

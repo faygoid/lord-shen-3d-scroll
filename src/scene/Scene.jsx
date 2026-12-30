@@ -18,7 +18,7 @@ function CameraRig({ progressRef }) {
     const x = keys(p, [[0, 0], [0.2, -2.6], [0.4, 2.8], [0.6, 0], [0.8, -2.2], [1, 0]]) * dist;
     const y = keys(p, [[0, 1.4], [0.2, 2.0], [0.4, 2.6], [0.6, 2.2], [0.8, 3.0], [1, 1.8]]);
     const z = keys(p, [[0, 8.6], [0.2, 7.6], [0.4, 8.2], [0.6, 9.2], [0.8, 7.4], [1, 10.5]]) * dist;
-    const lookY = keys(p, [[0, 1.9], [0.4, 2.1], [0.6, 2.0], [1, 1.8]]);
+    const lookY = keys(p, [[0, 1.9], [0.4, 2.1], [0.6, 2.0], [1, 1.8]]) - (mobile ? 0.85 : 0);
 
     const sway = Math.sin(state.clock.elapsedTime * 0.3) * 0.08;
     camera.position.x = THREE.MathUtils.damp(camera.position.x, x + sway, 2.6, delta);

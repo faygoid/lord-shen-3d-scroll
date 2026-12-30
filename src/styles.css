@@ -62,3 +62,8 @@ svg { flex: none; }
   .scroll-hint svg { animation: none; }
   .chapter-dot { transition: none; }
 }
+
+.calm { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(20,21,24,.82); color: var(--bone); font: inherit; font-size: 13px; cursor: pointer; backdrop-filter: blur(8px); }
+.calm svg { width: 18px; height: 18px; }
+.calm:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+@media (max-width: 640px) { .panel-inner { max-height: 34svh; } .calm { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 8px 12px; font-size: 12px; } }
