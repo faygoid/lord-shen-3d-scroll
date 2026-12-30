@@ -29,12 +29,16 @@ function Wing({ side, shoulderRef, elbowRef }) {
     <group ref={shoulderRef} position={[side * 0.36, 1.84, 0]}>
       {/* Lengan jubah lebar */}
       <mesh position={[side * 0.16, -0.2, 0]} rotation={[0, 0, side * 0.5]}>
-        <coneGeometry args={[0.3, 0.78, 10, 1, true]} />
+        <coneGeometry args={[0.42, 0.92, 12, 1, true]} />
         <meshStandardMaterial color={BLACK} roughness={0.82} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[side * 0.13, -0.16, 0.02]} rotation={[0, 0, side * 0.5]}>
-        <coneGeometry args={[0.24, 0.66, 10, 1, true]} />
+        <coneGeometry args={[0.34, 0.78, 12, 1, true]} />
         <meshStandardMaterial color={WHITE} roughness={0.8} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh position={[side * 0.28, -0.52, 0.03]} rotation={[0, 0, side * 0.5]}>
+        <torusGeometry args={[0.34, 0.025, 8, 24]} />
+        <Mat color={RED} roughness={0.55} />
       </mesh>
       {/* Lengan atas putih */}
       <mesh position={[side * 0.2, -0.26, 0]} rotation={[0, 0, side * 0.42]}>
@@ -244,7 +248,7 @@ export function LordShen({ progressRef }) {
       <Leg side={1} hipRef={hipR} kneeRef={kneeR} />
 
       {/* Ekor di pangkal belakang badan */}
-      <group position={[0, 1.0, -0.44]} rotation={[-0.16, 0, 0]} scale={0.7}>
+      <group position={[0, 0.92, -0.62]} rotation={[-0.3, 0, 0]} scale={0.56}>
         <Tail progressRef={progressRef} />
       </group>
 
@@ -252,7 +256,7 @@ export function LordShen({ progressRef }) {
         {/* Rok jubah menjuntai */}
         <group ref={robe} position={[0, 1.18, 0]}>
           <mesh position={[0, -0.42, -0.04]} scale={[1, 1, 0.78]}>
-            <cylinderGeometry args={[0.36, 0.66, 0.95, 14, 1, true]} />
+            <cylinderGeometry args={[0.38, 0.74, 1.02, 16, 1, true]} />
             <meshStandardMaterial color={BLACK} roughness={0.85} side={THREE.DoubleSide} />
           </mesh>
           <mesh position={[0, -0.4, 0.3]} rotation={[0.1, 0, 0]} scale={[0.62, 1, 0.24]}>
@@ -265,6 +269,12 @@ export function LordShen({ progressRef }) {
           </mesh>
         </group>
 
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.24, 0.72, 0.28]} rotation={[0.08, side * 0.18, side * 0.08]} scale={[0.48, 1, 0.2]}>
+            <cylinderGeometry args={[0.28, 0.46, 0.98, 12, 1, true]} />
+            <meshStandardMaterial color={side < 0 ? WHITE : RED} roughness={0.8} side={THREE.DoubleSide} />
+          </mesh>
+        ))}
         {/* Badan berjubah hitam */}
         <mesh position={[0, 1.52, 0]} scale={[0.8, 1.28, 0.64]}>
           <sphereGeometry args={[0.44, 24, 18]} />
@@ -297,11 +307,15 @@ export function LordShen({ progressRef }) {
         </mesh>
         {/* Kerah tinggi */}
         <mesh position={[0, 2.02, -0.04]} rotation={[0.14, 0, 0]}>
-          <cylinderGeometry args={[0.31, 0.19, 0.46, 14, 1, true]} />
+          <cylinderGeometry args={[0.36, 0.2, 0.58, 16, 1, true]} />
           <meshStandardMaterial color={BLACK} roughness={0.82} side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[0, 2.24, -0.07]} rotation={[Math.PI / 2 + 0.14, 0, 0]}>
-          <torusGeometry args={[0.3, 0.028, 8, 24]} />
+        <mesh position={[0, 2.08, -0.03]} rotation={[0.14, 0, 0]}>
+          <cylinderGeometry args={[0.3, 0.17, 0.5, 16, 1, true]} />
+          <meshStandardMaterial color={WHITE} roughness={0.78} side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 2.32, -0.1]} rotation={[Math.PI / 2 + 0.14, 0, 0]}>
+          <torusGeometry args={[0.35, 0.032, 8, 28]} />
           <Mat color={RED} roughness={0.5} />
         </mesh>
 

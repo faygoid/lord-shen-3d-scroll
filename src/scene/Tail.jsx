@@ -27,7 +27,7 @@ const FEATHERS = (() => {
         u,
         layer: layerIndex,
         z: layer.z,
-        length: layer.length * (1.1 - Math.abs(u) * 0.2) * (0.96 + jitter * 0.08),
+        length: layer.length * (0.9 + Math.abs(u) * 0.18) * (0.96 + jitter * 0.08),
         width: 0.85 + jitter * 0.35,
         phase: jitter * Math.PI * 2,
       });
@@ -195,7 +195,7 @@ export function Tail({ progressRef }) {
       const localFan = smooth(Math.min(1, Math.max(0, fan * 1.3 - absU * 0.3)));
       // Gelombang berurutan dari tengah ke tepi.
       const wave = Math.sin(time * 1.7 - absU * 4.5 + feather.phase * 0.35);
-      const spread = feather.u * lerp(0.07, 1.28, localFan) + wave * 0.028 * (0.3 + localFan);
+      const spread = feather.u * lerp(0.07, 1.42, localFan) + wave * 0.028 * (0.3 + localFan);
       const lean = tilt + Math.sin(time * 1.25 - feather.u * 3 + feather.phase * 0.3) * 0.022;
 
       dummy.position.set(
