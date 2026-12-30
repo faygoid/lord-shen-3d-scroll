@@ -29,7 +29,7 @@ function Wing({ side, shoulderRef, elbowRef }) {
     <group ref={shoulderRef} position={[side * 0.36, 1.84, 0]}>
       {/* Lengan jubah lebar */}
       <mesh position={[side * 0.16, -0.2, 0]} rotation={[0, 0, side * 0.5]}>
-        <coneGeometry args={[0.3, 0.78, 10, 1, true]} />
+        <coneGeometry args={[0.38, 0.95, 12, 1, true]} />
         <meshStandardMaterial color={BLACK} roughness={0.82} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[side * 0.13, -0.16, 0.02]} rotation={[0, 0, side * 0.5]}>
@@ -117,11 +117,11 @@ export function LordShen({ progressRef }) {
   const neckGeometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0, 1.86, 0.02),
-      new THREE.Vector3(0, 2.18, -0.1),
-      new THREE.Vector3(0, 2.48, -0.02),
-      new THREE.Vector3(0, 2.72, 0.16),
+      new THREE.Vector3(0, 2.12, -0.12),
+      new THREE.Vector3(0, 2.38, -0.04),
+      new THREE.Vector3(0, 2.6, 0.14),
     ]);
-    return new THREE.TubeGeometry(curve, 20, 0.105, 10, false);
+    return new THREE.TubeGeometry(curve, 24, 0.145, 12, false);
   }, []);
 
   useFrame((state) => {
@@ -244,7 +244,7 @@ export function LordShen({ progressRef }) {
       <Leg side={1} hipRef={hipR} kneeRef={kneeR} />
 
       {/* Ekor di pangkal belakang badan */}
-      <group position={[0, 1.0, -0.44]} rotation={[-0.16, 0, 0]} scale={0.7}>
+      <group position={[0, 1.12, -0.5]} rotation={[-0.3, 0, 0]} scale={0.84}>
         <Tail progressRef={progressRef} />
       </group>
 
@@ -266,7 +266,7 @@ export function LordShen({ progressRef }) {
         </group>
 
         {/* Badan berjubah hitam */}
-        <mesh position={[0, 1.52, 0]} scale={[0.8, 1.28, 0.64]}>
+        <mesh position={[0, 1.52, 0]} scale={[0.92, 1.3, 0.7]}>
           <sphereGeometry args={[0.44, 24, 18]} />
           <Mat color={BLACK} roughness={0.8} />
         </mesh>
@@ -314,42 +314,42 @@ export function LordShen({ progressRef }) {
             <Mat color={WHITE} roughness={0.62} />
           </mesh>
           {/* Kepala */}
-          <group ref={head} position={[0, 2.76, 0.2]}>
+          <group ref={head} position={[0, 2.64, 0.18]}>
             <mesh scale={[0.82, 0.95, 1.18]}>
-              <sphereGeometry args={[0.19, 22, 16]} />
+              <sphereGeometry args={[0.235, 24, 18]} />
               <Mat color={WHITE} roughness={0.6} />
             </mesh>
             {/* Corak merah di sekitar mata */}
             {[-1, 1].map((side) => (
-              <mesh key={side} position={[side * 0.12, 0.045, 0.1]} scale={[0.42, 0.72, 0.35]}>
+              <mesh key={side} position={[side * 0.145, 0.055, 0.12]} scale={[0.42, 0.72, 0.35]}>
                 <sphereGeometry args={[0.052, 14, 10]} />
                 <Mat color={RED} roughness={0.55} />
               </mesh>
             ))}
             {/* Mata merah menyala */}
-            <mesh ref={eyeL} position={[-0.125, 0.05, 0.14]}>
+            <mesh ref={eyeL} position={[-0.15, 0.06, 0.17]}>
               <sphereGeometry args={[0.027, 12, 10]} />
               <Mat color="#ff2a22" roughness={0.25} emissive="#c40f08" emissiveIntensity={1.6} />
             </mesh>
-            <mesh ref={eyeR} position={[0.125, 0.05, 0.14]}>
+            <mesh ref={eyeR} position={[0.15, 0.06, 0.17]}>
               <sphereGeometry args={[0.027, 12, 10]} />
               <Mat color="#ff2a22" roughness={0.25} emissive="#c40f08" emissiveIntensity={1.6} />
             </mesh>
             {/* Paruh runcing */}
-            <mesh position={[0, -0.035, 0.3]} rotation={[Math.PI / 2 + 0.16, 0, 0]} scale={[0.72, 1, 1]}>
-              <coneGeometry args={[0.085, 0.34, 10]} />
+            <mesh position={[0, -0.045, 0.36]} rotation={[Math.PI / 2 + 0.16, 0, 0]} scale={[0.72, 1, 1]}>
+              <coneGeometry args={[0.095, 0.42, 10]} />
               <Mat color="#3a3642" roughness={0.42} metalness={0.2} />
             </mesh>
             {/* Jambul */}
-            <group ref={crest} position={[0, 0.16, -0.03]}>
+            <group ref={crest} position={[0, 0.2, -0.04]}>
               {[-0.5, -0.25, 0, 0.25, 0.5].map((spread, i) => (
                 <group key={i} rotation={[spread * 0.35, 0, spread * 0.85]}>
                   <mesh position={[0, 0.13, 0]}>
-                    <cylinderGeometry args={[0.008, 0.012, 0.27, 6]} />
+                    <cylinderGeometry args={[0.01, 0.014, 0.38, 6]} />
                     <Mat color={WHITE} roughness={0.6} />
                   </mesh>
-                  <mesh position={[0, 0.29, 0]} scale={[1, 1.35, 0.55]}>
-                    <sphereGeometry args={[0.04, 10, 8]} />
+                  <mesh position={[0, 0.4, 0]} scale={[1, 1.35, 0.55]}>
+                    <sphereGeometry args={[0.055, 10, 8]} />
                     <Mat color={i === 2 ? RED : WHITE} roughness={0.55} />
                   </mesh>
                 </group>
