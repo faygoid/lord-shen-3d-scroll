@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.32",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "description": "Website 3D scroll bergerak satu karakter Lord Shen: React, React Three Fiber, drei, GSAP ScrollTrigger, Lenis.",
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.4.0",
+    "vite": "8.4.6"
+  },
+  "name": "lord-shen-3d-scroll",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 0.0.0.0",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
